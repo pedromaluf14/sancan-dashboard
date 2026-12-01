@@ -385,6 +385,18 @@ footer{ display:flex; justify-content:space-between; flex-wrap:wrap; gap:6px; fo
 .load-err{ background:var(--card); border:1px solid var(--line-2); border-radius:var(--r); padding:18px 20px; color:var(--ink-soft); }
 .eng-empty{ color:var(--muted); font-size:13px; margin:0; }
 .ads-empty{ grid-column:1/-1; margin:0; padding:6px 2px; }
+/* ===== Verba do mês ===== */
+.vb-grid{ display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; }
+.vb-t{ background:var(--card-2); border:1px solid var(--line); border-radius:12px; padding:12px 14px; display:flex; flex-direction:column; gap:2px; min-width:0; }
+.vb-t .l{ font-size:10.5px; letter-spacing:.1em; color:var(--muted); }
+.vb-t b{ font-size:20px; font-weight:600; } .vb-t small{ font-size:11.5px; color:var(--muted); }
+.vb-t b.over{ color:var(--warn); } .vb-t b.ok{ color:var(--good); }
+.vb-bar{ position:relative; height:10px; border-radius:5px; background:rgba(255,255,255,.08); margin-top:14px; overflow:visible; }
+[data-mode="light"] .vb-bar{ background:rgba(20,18,20,.08); }
+.vb-fill{ height:100%; border-radius:5px; background:linear-gradient(90deg,var(--pink-700),var(--pink)); max-width:100%; }
+.vb-fill.over{ background:var(--warn); }
+.vb-now{ position:absolute; top:-4px; bottom:-4px; width:2px; background:var(--ink); border-radius:1px; }
+@media (max-width:900px){ .vb-grid{ grid-template-columns:1fr 1fr; } }
 /* ===== Sancan · Perfil ===== */
 .sp-note{ margin:12px 0 0; font-size:12px; line-height:1.55; color:var(--muted); max-width:860px; } .sp-note b{ color:var(--ink-soft); font-weight:600; }
 .sp-two{ display:grid; grid-template-columns:minmax(0,2.4fr) minmax(0,1fr); gap:22px; align-items:center; }
@@ -479,6 +491,18 @@ footer{ display:flex; justify-content:space-between; flex-wrap:wrap; gap:6px; fo
           <div class="track"><div class="fill" id="saldo-fill"></div></div>
           <span class="saldo-foot mono"><span id="saldo-dias"></span><span id="saldo-ritmo"></span></span></div>
       </div>
+    </section>
+
+    <section class="card vb-card" id="nc-vb">
+      <div class="card-h"><span class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h4"/></svg></span>
+        <div><h2>Verba do mês · Nova Caucaia</h2><span class="card-sub" id="nc-vb-sub"></span></div></div>
+      <div class="vb-grid">
+        <div class="vb-t"><span class="l mono">VERBA DO MÊS <span class="help" tabindex="0" role="note" aria-label="Parte da Sancan para esta frente no mês, já sem o imposto que o Meta cobra." data-tip="Parte da Sancan para esta frente no mês, já sem o imposto que o Meta cobra.">?</span></span><b class="mono" id="nc-vb-total">—</b><small id="nc-vb-bruto"></small></div>
+        <div class="vb-t"><span class="l mono">GASTO NO MÊS</span><b class="mono" id="nc-vb-gasto">—</b><small id="nc-vb-pct"></small></div>
+        <div class="vb-t"><span class="l mono">SALDO</span><b class="mono" id="nc-vb-saldo">—</b><small id="nc-vb-dia"></small></div>
+        <div class="vb-t"><span class="l mono">FECHA O MÊS EM <span class="help" tabindex="0" role="note" aria-label="Gasto no mês até agora + orçamento diário atual × dias que faltam (sem contar hoje). Mostra se o ritmo de hoje cabe na verba." data-tip="Gasto no mês até agora + orçamento diário atual × dias que faltam (sem contar hoje). Mostra se o ritmo de hoje cabe na verba.">?</span></span><b class="mono" id="nc-vb-proj">—</b><small id="nc-vb-proj-s"></small></div>
+      </div>
+      <div class="vb-bar"><div class="vb-fill" id="nc-vb-fill"></div><div class="vb-now" id="nc-vb-now" title="Quanto do mês já passou"></div></div>
     </section>
 
     <div class="news" id="news" aria-roledescription="carrossel" aria-label="Novidades da semana" hidden>
@@ -629,6 +653,18 @@ footer{ display:flex; justify-content:space-between; flex-wrap:wrap; gap:6px; fo
         <div class="kpi glass"><span class="label mono">INTERAÇÕES <span class="help" tabindex="0" role="note" aria-label="Curtidas, comentários, salvamentos, compartilhamentos e respostas nos conteúdos do perfil no período, segundo o Instagram." data-tip="Curtidas, comentários, salvamentos, compartilhamentos e respostas nos conteúdos do perfil no período, segundo o Instagram.">?</span></span><span class="value mono" id="sp-inter">—</span><span class="delta" id="sp-inter-d"></span></div>
         <div class="kpi glass"><span class="label mono">CUSTO POR SEGUIDOR <span class="help" tabindex="0" role="note" aria-label="Investimento nas campanhas de perfil (engajamento e Reels) dividido pelos novos seguidores do período. Os novos seguidores incluem quem seguiu sem passar por anúncio." data-tip="Investimento nas campanhas de perfil (engajamento e Reels) dividido pelos novos seguidores do período. Os novos seguidores incluem quem seguiu sem passar por anúncio.">?</span></span><span class="value mono" id="sp-cpf">—</span><span class="delta" id="sp-cpf-d"></span></div>
       </div>
+    </section>
+
+    <section class="card vb-card" id="pf-vb">
+      <div class="card-h"><span class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h4"/></svg></span>
+        <div><h2>Verba do mês · Perfil Sancan</h2><span class="card-sub" id="pf-vb-sub"></span></div></div>
+      <div class="vb-grid">
+        <div class="vb-t"><span class="l mono">VERBA DO MÊS <span class="help" tabindex="0" role="note" aria-label="Parte da Sancan para esta frente no mês, já sem o imposto que o Meta cobra." data-tip="Parte da Sancan para esta frente no mês, já sem o imposto que o Meta cobra.">?</span></span><b class="mono" id="pf-vb-total">—</b><small id="pf-vb-bruto"></small></div>
+        <div class="vb-t"><span class="l mono">GASTO NO MÊS</span><b class="mono" id="pf-vb-gasto">—</b><small id="pf-vb-pct"></small></div>
+        <div class="vb-t"><span class="l mono">SALDO</span><b class="mono" id="pf-vb-saldo">—</b><small id="pf-vb-dia"></small></div>
+        <div class="vb-t"><span class="l mono">FECHA O MÊS EM <span class="help" tabindex="0" role="note" aria-label="Gasto no mês até agora + orçamento diário atual × dias que faltam (sem contar hoje). Mostra se o ritmo de hoje cabe na verba." data-tip="Gasto no mês até agora + orçamento diário atual × dias que faltam (sem contar hoje). Mostra se o ritmo de hoje cabe na verba.">?</span></span><b class="mono" id="pf-vb-proj">—</b><small id="pf-vb-proj-s"></small></div>
+      </div>
+      <div class="vb-bar"><div class="vb-fill" id="pf-vb-fill"></div><div class="vb-now" id="pf-vb-now" title="Quanto do mês já passou"></div></div>
     </section>
 
     <section class="card">
@@ -1102,6 +1138,7 @@ function init(data){
 
   renderSaldo(); renderNews(); renderAds(); renderVG(); renderProdList(); renderProdDetail();
   if (typeof spInit==='function') spInit();
+  if (typeof vbInit==='function') vbInit();
 }
 $$('.tab-btn').forEach(b=>b.addEventListener('click',()=>setTab(b.dataset.tab)));
 fetch('metrics.json?t='+Date.now(),{cache:'no-store'}).then(r=>{ if (!r.ok) throw new Error(r.status); return r.json(); })
@@ -1306,6 +1343,34 @@ function spInit(){
   $('#sp-cmp').addEventListener('change',e=>{ spCmp=e.target.checked; spRender(); });
   $$('#sp-sort .seg-btn').forEach(b=>b.addEventListener('click',()=>{ spSort=b.dataset.s; $$('#sp-sort .seg-btn').forEach(x=>x.classList.toggle('active',x===b)); spRenderPosts(); }));
   spRender();
+}
+</script>
+
+<script>/* ===== Verba do mês =====
+   A Sancan paga R$ 4.000 por mês ao Meta: R$ 2.000 para Nova Caucaia e R$ 2.000 para o perfil.
+   Do valor pago, o Meta fica com o imposto (13%); o que sobra é o que pode ser gasto em anúncios.
+   Gasto = Meta (investimento do dia 1 até agora, hoje incluído). Mês = mês do calendário. */
+const VERBA = { mensal:4000, imposto:0.13, nc:2000, perfil:2000 };
+function vbRender(pre, spent, budgetDay){
+  const bruto=VERBA[pre==='nc'?'nc':'perfil'], total=bruto*(1-VERBA.imposto);
+  const [yy,mm,dd]=ymd(T), dim=new Date(Date.UTC(yy,mm,0)).getUTCDate(), left=dim-dd;
+  const saldo=total-spent, proj=spent+budgetDay*left, p=spent/total;
+  $('#'+pre+'-vb-sub').textContent=`${cap1(monthName(T))} de ${yy} · ${brl(bruto)} de ${brl(VERBA.mensal)} pagos ao Meta · gasto até agora, hoje incluído`;
+  $('#'+pre+'-vb-total').textContent=brl(total); $('#'+pre+'-vb-bruto').textContent=`${brl(bruto)} − ${Math.round(VERBA.imposto*100)}% de imposto do Meta`;
+  $('#'+pre+'-vb-gasto').textContent=brl(spent); $('#'+pre+'-vb-pct').textContent=Math.round(p*100)+'% da verba · dia '+dd+' de '+dim;
+  const sb=$('#'+pre+'-vb-saldo'); sb.textContent=brl(saldo); sb.classList.toggle('over',saldo<0);
+  $('#'+pre+'-vb-dia').textContent= saldo>0&&left>0 ? `dá ${brl(saldo/(left+1))}/dia até o fim do mês` : saldo<=0 ? 'verba do mês esgotada' : 'último dia do mês';
+  const pj=$('#'+pre+'-vb-proj'); pj.textContent=brl(proj); pj.classList.toggle('over',proj>total*1.02); pj.classList.toggle('ok',proj<=total*1.02);
+  $('#'+pre+'-vb-proj-s').textContent = `ritmo de ${brl(budgetDay)}/dia · `+(proj>total*1.02?`passa ${brl(proj-total)} da verba`:proj<total*0.9?`sobram ${brl(total-proj)}`:'dentro da verba');
+  const f=$('#'+pre+'-vb-fill'); f.style.width=Math.min(p,1)*100+'%'; f.classList.toggle('over',p>1);
+  $('#'+pre+'-vb-now').style.left=`calc(${(dd-1+0.5)/dim*100}% - 1px)`;
+}
+function vbInit(){
+  const m0=T.slice(0,8)+'01';
+  vbRender('nc', agg(ACC.camps,m0,T).spend, ACC.budget||0);
+  if (M.profile){ const c=M.profile.campaigns||{}, bd=Object.values(c).filter(x=>x.status==='ACTIVE').reduce((s,x)=>s+(x.budget||0),0);
+    let sp=0; for (const k in (M.profile.ads||{})) for (const d in M.profile.ads[k]) if (d>=m0&&d<=T) sp+=M.profile.ads[k][d][0];
+    vbRender('pf', sp, bd); } else $('#pf-vb').hidden=true;
 }
 </script>
 
