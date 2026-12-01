@@ -963,7 +963,7 @@ function adsFor(camps, key){
 }
 function adsHTML(list, showProd){
   const lab=c=>{ const p=ents.find(x=>x.campaign===c); return p?p.label:prettyName(c); };
-  return list.map((a,i)=>{ const vid=/ - VID - /i.test(a.name), title=a.name.replace(/^\d+\s*-\s*(VID|IMG)\s*-\s*/i,'');
+  return list.map((a,i)=>{ const vid=/(^|\s)-?\s*VID\b/i.test(a.name), title=a.name.replace(/^\d+\s*-\s*(VID|IMG)\b[^-]*-\s*/i,'');
     const icon=`<svg viewBox="0 0 24 24" aria-hidden="true">${vid?'<path d="M8 5.5v13l10.5-6.5z"/>':'<rect x="3.5" y="5" width="17" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M20.5 16l-5-5-8 8"/>'}</svg>`;
     const img=a.thumb?`<img src="${esc(a.thumb)}" alt="" loading="lazy" onerror="this.remove();this.parentNode&&this.parentNode.classList.remove('has-img')">`:'';
     return `<article class="ad">
@@ -1268,7 +1268,7 @@ function spRenderAds(){
   $('#sp-ads-sub').textContent=(key==='month'?`${cap1(monthName(MON[0]))}, até ontem`:'Últimos 7 dias'+(spPer!=='cur'?' (ranking fixo do Meta)':''))+' · campanhas de perfil, por visitas ao perfil';
   $('#sp-ads').innerHTML = list.length ? list.map((a,i)=>spCard(a,i,
       `<span><b>${int(a.visits)}</b> visitas ao perfil</span><span><b>${a.visits?brl(a.spend/a.visits,2):'—'}</b> por visita</span>${a.thruplays?`<span><b>${int(a.thruplays)}</b> ThruPlays</span>`:''}`,
-      a.thruplays>0, `<h3>${esc(a.name.replace(/^\d+\s*-\s*(VID|IMG)\s*-\s*/i,''))}</h3>`, spCampName(a.campaign))).join('')
+      a.thruplays>0, `<h3>${esc(a.name.replace(/^\d+\s*-\s*(VID|IMG)\b[^-]*-\s*/i,''))}</h3>`, spCampName(a.campaign))).join('')
     : '<p class="empty ads-empty">Sem anúncios de perfil com gasto neste período.</p>';
 }
 const PTYPE={ REELS:'Reels', VIDEO:'Vídeo', IMAGE:'Foto', CAROUSEL_ALBUM:'Carrossel' };
