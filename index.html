@@ -386,6 +386,7 @@ footer{ display:flex; justify-content:space-between; flex-wrap:wrap; gap:6px; fo
 .eng-empty{ color:var(--muted); font-size:13px; margin:0; }
 .ads-empty{ grid-column:1/-1; margin:0; padding:6px 2px; }
 /* ===== Sancan · Perfil ===== */
+.sp-note{ margin:12px 0 0; font-size:12px; line-height:1.55; color:var(--muted); max-width:860px; } .sp-note b{ color:var(--ink-soft); font-weight:600; }
 .sp-two{ display:grid; grid-template-columns:minmax(0,2.4fr) minmax(0,1fr); gap:22px; align-items:center; }
 .sp-legend{ display:flex; align-items:center; gap:8px; flex-wrap:wrap; font-size:11px; color:var(--muted); margin:8px 0 0; letter-spacing:.04em; }
 .sp-legend .sw{ display:inline-block; width:12px; height:10px; border-radius:2px; margin-left:6px; }
@@ -635,6 +636,7 @@ footer{ display:flex; justify-content:space-between; flex-wrap:wrap; gap:6px; fo
         <div><h2>Novos seguidores por dia</h2><span class="card-sub" id="sp-fchart-sub"></span></div></div>
       <svg id="sp-fchart" class="chart" role="img" aria-label="Novos seguidores por dia"></svg>
       <p class="sp-legend mono"><span class="sw bar"></span>novos seguidores no dia <span class="sw ln"></span>soma no período</p>
+      <p class="ads-note sp-note"><b>Sobre estes números:</b> o Instagram só informa os novos seguidores dos últimos 30 dias. O painel guarda esse dado a cada hora desde 1º/dez/2026, então o histórico vai aumentando com o tempo; antes disso, os períodos mais longos aparecem sem esse dado. O dia mais recente pode aparecer zerado ou baixo até o Instagram fechar a contagem do dia, e se corrige sozinho nas atualizações seguintes. O custo por seguidor divide o investimento das campanhas de perfil por todos os novos seguidores, inclusive quem seguiu sem ver anúncio.</p>
     </section>
 
     <section class="card">
