@@ -47,8 +47,9 @@ button,input,select{ font:inherit; color:inherit; }
 
 /* barra de navegação */
 .nav{ display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap; }
-.lopes{ background:#fff; color:#1B1B1D; border-radius:8px; padding:6px 12px; display:inline-flex; align-items:baseline; gap:8px; font-weight:800; font-size:18px; letter-spacing:.14em; line-height:1.2; }
-.lopes small{ font-size:10px; font-weight:600; letter-spacing:.12em; color:#77777C; }
+.lopes{ display:inline-flex; align-items:center; }
+.lopes img{ height:34px; width:auto; display:block; }
+.lopes .logo-light{ display:none; } [data-mode="light"] .lopes .logo-light{ display:block; } [data-mode="light"] .lopes .logo-dark{ display:none; }
 .tabs{ display:flex; gap:4px; background:rgba(255,255,255,.05); border:1px solid var(--line); border-radius:10px; padding:4px; -webkit-backdrop-filter:blur(14px); backdrop-filter:blur(14px); }
 .tab-btn{ border:0; background:none; color:var(--ink-soft); font-weight:500; font-size:13.5px; padding:7px 16px; border-radius:7px; cursor:pointer; }
 .tab-btn:hover{ color:#fff; background:rgba(255,255,255,.06); }
@@ -272,7 +273,7 @@ footer{ display:flex; justify-content:space-between; flex-wrap:wrap; gap:6px; fo
 }
 @media (max-width:640px){
   body{ padding-inline:14px; }
-  .nav{ gap:10px; } .lopes{ font-size:15px; } .lopes small{ display:none; } .by{ display:none; }
+  .nav{ gap:10px; } .lopes img{ height:26px; } .by{ display:none; }
   .hero{ padding-top:22px; }
   .kpi .value{ font-size:20px; }
   .kpis-3{ grid-template-columns:1fr 1fr; } .kpis-3 > .kpi:first-child{ grid-column:1/-1; }
@@ -298,7 +299,7 @@ footer{ display:flex; justify-content:space-between; flex-wrap:wrap; gap:6px; fo
 [data-mode="light"] .b2{ background:rgba(20,18,20,.03); }
 [data-mode="light"] .dots{ background-image:linear-gradient(rgba(20,18,20,.04) 1px, transparent 1px), linear-gradient(90deg, rgba(20,18,20,.04) 1px, transparent 1px); }
 [data-mode="light"] .spot{ background:radial-gradient(420px 320px at var(--mx) var(--my), rgba(251,37,118,.12), rgba(251,37,118,.035) 45%, transparent 72%); }
-[data-mode="light"] .lopes{ box-shadow:0 0 0 1px var(--line); }
+
 [data-mode="light"] .tabs{ background:rgba(255,255,255,.7); }
 [data-mode="light"] .tab-btn:hover{ color:var(--ink); background:rgba(20,18,20,.05); }
 [data-mode="light"] .tab-btn.active,[data-mode="light"] .seg-btn.active{ background:var(--ink); border-color:var(--ink); color:#fff; }
@@ -384,6 +385,35 @@ footer{ display:flex; justify-content:space-between; flex-wrap:wrap; gap:6px; fo
 .load-err{ background:var(--card); border:1px solid var(--line-2); border-radius:var(--r); padding:18px 20px; color:var(--ink-soft); }
 .eng-empty{ color:var(--muted); font-size:13px; margin:0; }
 .ads-empty{ grid-column:1/-1; margin:0; padding:6px 2px; }
+/* ===== Sancan · Perfil ===== */
+.sp-two{ display:grid; grid-template-columns:minmax(0,2.4fr) minmax(0,1fr); gap:22px; align-items:center; }
+.sp-legend{ display:flex; align-items:center; gap:8px; flex-wrap:wrap; font-size:11px; color:var(--muted); margin:8px 0 0; letter-spacing:.04em; }
+.sp-legend .sw{ display:inline-block; width:12px; height:10px; border-radius:2px; margin-left:6px; }
+.sp-legend .sw.bar{ background:var(--pink); opacity:.75; margin-left:0; } .sp-legend .sw.ln{ height:2px; background:var(--ink-soft); }
+.chart .sp-bar{ fill:var(--pink); opacity:.78; } .chart .sp-bar.off{ fill:#5A5A5E; opacity:.55; }
+.chart .sp-cum{ fill:none; stroke:var(--ink-soft); stroke-width:1.8; stroke-dasharray:4 3; }
+.chart .ax.r{ fill:var(--ink-soft); }
+[data-mode="light"] .chart .sp-bar.off{ fill:#B5B3B8; }
+.sp-goal{ margin-top:4px; max-width:560px; }
+.sp-goal-top{ display:flex; justify-content:space-between; gap:10px; font-size:11px; letter-spacing:.08em; color:var(--ink-soft); margin-bottom:6px; text-transform:uppercase; }
+.sp-goal .track{ height:8px; border-radius:4px; background:rgba(255,255,255,.08); overflow:hidden; }
+[data-mode="light"] .sp-goal .track{ background:rgba(20,18,20,.08); }
+.sp-goal .fill{ height:100%; background:linear-gradient(90deg,var(--pink-700),var(--pink)); border-radius:4px; }
+.sp-camps{ display:flex; flex-direction:column; gap:10px; }
+.sp-camp{ background:var(--card-2); border:1px solid var(--line); border-radius:12px; padding:14px 16px; display:grid; grid-template-columns:minmax(0,1.3fr) minmax(0,3fr); gap:14px; align-items:center; }
+.sp-camp h3{ font-size:14px; font-weight:600; line-height:1.35; overflow-wrap:anywhere; }
+.sp-camp .sub{ font-size:11px; color:var(--muted); letter-spacing:.05em; text-transform:uppercase; margin-top:4px; display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
+.sp-camp .sub .on{ width:7px; height:7px; border-radius:2px; background:var(--good); display:inline-block; }
+.sp-stats{ display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:10px; }
+.sp-stats div{ display:flex; flex-direction:column; min-width:0; }
+.sp-stats b{ font-size:15px; font-weight:600; font-family:var(--mono); white-space:nowrap; }
+.sp-stats span{ font-size:10.5px; color:var(--muted); letter-spacing:.05em; text-transform:uppercase; }
+.sp-sort{ margin:-4px 0 14px; }
+.ad-date{ font-size:11px; color:var(--muted); }
+.ad-cap{ font-size:13px; font-weight:500; line-height:1.4; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; margin:0; }
+.ad-nums.wrap3{ flex-wrap:wrap; gap:6px 14px; }
+@media (max-width:900px){ .sp-two{ grid-template-columns:1fr; } .sp-camp{ grid-template-columns:1fr; } .sp-stats{ grid-template-columns:repeat(3,minmax(0,1fr)); } }
+@media (max-width:480px){ .sp-stats{ grid-template-columns:1fr 1fr; } }
 </style>
 </head>
 <body>
@@ -391,7 +421,7 @@ footer{ display:flex; justify-content:space-between; flex-wrap:wrap; gap:6px; fo
 <div class="wrap">
 
   <header class="nav">
-    <span class="lopes" aria-label="Sancan Empreendimentos">SANCAN<small>EMPREENDIMENTOS</small></span>
+    <span class="lopes"><img src="assets/logo-sancan-branco.svg" alt="Sancan" class="logo-dark"><img src="assets/logo-sancan.svg" alt="Sancan" class="logo-light"></span>
     <nav class="tabs" role="tablist">
       <button class="tab-btn active" role="tab" aria-selected="true" data-tab="geral">Nova Caucaia</button>
       <button class="tab-btn" role="tab" aria-selected="false" data-tab="produtos">Conjuntos</button>
@@ -554,6 +584,86 @@ footer{ display:flex; justify-content:space-between; flex-wrap:wrap; gap:6px; fo
         </section>
       </section>
     </div>
+  </div>
+
+  <!-- ===== SANCAN · PERFIL (Instagram) ===== -->
+  <div class="tab-panel" data-panel="perfil" role="tabpanel">
+    <section class="hero">
+      <div class="hero-top">
+        <span class="tag mono"><span class="v">INSTAGRAM</span>Perfil Sancan<span class="live"></span></span>
+        <dl class="readout mono">
+          <div><dt>PERFIL</dt><dd id="sp-user" style="text-transform:none">—</dd></div>
+          <div><dt>ATUALIZADO</dt><dd id="sp-updated">—</dd></div>
+          <div><dt>CAMPANHAS DE PERFIL</dt><dd id="sp-camps">—</dd></div>
+          <div><dt>ORÇAMENTO/DIA</dt><dd id="sp-budget" style="text-transform:none">—</dd></div>
+          <div><dt>POSTS</dt><dd id="sp-media">—</dd></div>
+        </dl>
+      </div>
+      <h1 class="hero-title"><span class="grad" id="sp-followers">—</span> seguidores<br><span class="soft" id="sp-title">carregando…</span></h1>
+      <p class="hero-sub"><span id="sp-period"></span> <span class="delta" id="sp-new-d"></span></p>
+      <p class="summary" id="sp-summary"></p>
+      <div class="sp-goal" id="sp-goal" hidden>
+        <div class="sp-goal-top mono"><span id="sp-goal-l"></span><span id="sp-goal-r"></span></div>
+        <div class="track"><div class="fill" id="sp-goal-fill"></div></div>
+      </div>
+
+      <div class="filter-row">
+        <div class="seg" id="sp-periods">
+          <button type="button" class="seg-btn active" data-p="cur" title="Os 7 dias completos mais recentes. O dia de hoje não entra.">Últimos 7 dias</button>
+          <button type="button" class="seg-btn" data-p="month" title="Do dia 1 até ontem, comparado com o mesmo período do mês anterior.">Este mês</button>
+          <button type="button" class="seg-btn" data-p="d30" title="Os 30 dias completos mais recentes, comparados com os 30 anteriores.">Últimos 30 dias</button>
+          <button type="button" class="seg-btn" data-p="custom">Personalizado</button>
+        </div>
+        <label class="cmp-toggle" title="Compara com o período imediatamente anterior"><input type="checkbox" id="sp-cmp" checked> Comparar com período anterior</label>
+        <span class="custom-period" id="sp-custom" hidden>
+          <input type="date" id="sp-from" class="datebox" aria-label="De">
+          <span class="to mono">até</span>
+          <input type="date" id="sp-to" class="datebox" aria-label="Até">
+        </span>
+      </div>
+
+      <div class="kpis">
+        <div class="kpi glass"><span class="label mono">VISUALIZAÇÕES <span class="help" tabindex="0" role="note" aria-label="Quantas vezes os conteúdos do perfil (posts, Reels e stories) foram vistos no período, segundo o Instagram. Inclui as vezes em que apareceram como anúncio." data-tip="Quantas vezes os conteúdos do perfil (posts, Reels e stories) foram vistos no período, segundo o Instagram. Inclui as vezes em que apareceram como anúncio.">?</span></span><span class="value mono" id="sp-views">—</span><span class="delta" id="sp-views-d"></span></div>
+        <div class="kpi glass"><span class="label mono">VISITAS AO PERFIL <span class="help" tabindex="0" role="note" aria-label="Quantas vezes alguém abriu o perfil @sancanempreendimentos depois de interagir com um anúncio da conta, segundo o Meta." data-tip="Quantas vezes alguém abriu o perfil @sancanempreendimentos depois de interagir com um anúncio da conta, segundo o Meta.">?</span></span><span class="value mono" id="sp-visits">—</span><span class="delta" id="sp-visits-d"></span></div>
+        <div class="kpi glass"><span class="label mono">INTERAÇÕES <span class="help" tabindex="0" role="note" aria-label="Curtidas, comentários, salvamentos, compartilhamentos e respostas nos conteúdos do perfil no período, segundo o Instagram." data-tip="Curtidas, comentários, salvamentos, compartilhamentos e respostas nos conteúdos do perfil no período, segundo o Instagram.">?</span></span><span class="value mono" id="sp-inter">—</span><span class="delta" id="sp-inter-d"></span></div>
+        <div class="kpi glass"><span class="label mono">CUSTO POR SEGUIDOR <span class="help" tabindex="0" role="note" aria-label="Investimento nas campanhas de perfil (engajamento e Reels) dividido pelos novos seguidores do período. Os novos seguidores incluem quem seguiu sem passar por anúncio." data-tip="Investimento nas campanhas de perfil (engajamento e Reels) dividido pelos novos seguidores do período. Os novos seguidores incluem quem seguiu sem passar por anúncio.">?</span></span><span class="value mono" id="sp-cpf">—</span><span class="delta" id="sp-cpf-d"></span></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-h"><span class="ico"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M18 8v6M15 11h6"/></svg></span>
+        <div><h2>Novos seguidores por dia</h2><span class="card-sub" id="sp-fchart-sub"></span></div></div>
+      <svg id="sp-fchart" class="chart" role="img" aria-label="Novos seguidores por dia"></svg>
+      <p class="sp-legend mono"><span class="sw bar"></span>novos seguidores no dia <span class="sw ln"></span>soma no período</p>
+    </section>
+
+    <section class="card">
+      <div class="card-h"><span class="ico"><svg viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg></span>
+        <div><h2>Visualizações por dia</h2><span class="card-sub" id="sp-vchart-sub"></span></div></div>
+      <div class="sp-two">
+        <svg id="sp-vchart" class="chart" role="img" aria-label="Visualizações por dia"></svg>
+        <div class="dpanel"><h3 class="mono">QUEM VIU</h3><svg viewBox="0 0 120 120" class="donut" id="d-spwho"></svg><div class="dleg" id="l-spwho"></div></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-h"><span class="ico"><svg viewBox="0 0 24 24"><path d="M3 11l18-7-7 18-2-8z"/></svg></span>
+        <div><h2>Campanhas de perfil</h2><span class="card-sub" id="sp-camp-sub"></span></div></div>
+      <div class="sp-camps" id="sp-camp-list"></div>
+    </section>
+
+    <section class="card">
+      <div class="card-h"><span class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M10 9l5 2.5-5 2.5z"/><path d="M8 21h8"/></svg></span>
+        <div><h2>Anúncios que mais levaram ao perfil</h2><span class="card-sub" id="sp-ads-sub">Últimos 7 dias</span></div></div>
+      <div class="ads-grid" id="sp-ads"></div>
+    </section>
+
+    <section class="card">
+      <div class="card-h"><span class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg></span>
+        <div><h2>Posts do perfil</h2><span class="card-sub" id="sp-posts-sub">Publicados nos últimos 60 dias</span></div></div>
+      <div class="seg sp-sort" id="sp-sort"><button type="button" class="seg-btn active" data-s="date">Mais recentes</button><button type="button" class="seg-btn" data-s="views">Mais vistos</button><button type="button" class="seg-btn" data-s="inter">Mais interações</button></div>
+      <div class="ads-grid" id="sp-posts"></div>
+    </section>
   </div>
 
   <footer class="mono"><span>DADOS · META ADS E INSTAGRAM VIA WINDSOR.AI · ATUALIZA DE HORA EM HORA</span><span id="foot-updated"></span></footer>
@@ -989,6 +1099,7 @@ function init(data){
   pf.addEventListener('change',readP); pt.addEventListener('change',readP);
 
   renderSaldo(); renderNews(); renderAds(); renderVG(); renderProdList(); renderProdDetail();
+  if (typeof spInit==='function') spInit();
 }
 $$('.tab-btn').forEach(b=>b.addEventListener('click',()=>setTab(b.dataset.tab)));
 fetch('metrics.json?t='+Date.now(),{cache:'no-store'}).then(r=>{ if (!r.ok) throw new Error(r.status); return r.json(); })
@@ -1009,6 +1120,191 @@ fetch('metrics.json?t='+Date.now(),{cache:'no-store'}).then(r=>{ if (!r.ok) thro
   apply(saved==='light'?'light':'dark');
   btn.addEventListener('click',()=>{ const m=root.dataset.mode==='light'?'dark':'light'; apply(m); try{ localStorage.setItem('dash-mode',m); }catch(e){} });
 })();
+</script>
+
+<script>/* ===== Sancan · Perfil (Instagram @sancanempreendimentos + campanhas de perfil) =====
+   Usa as utilidades e o metrics.json do painel principal (M, add, daysIn, brl, int...).
+   Números do perfil = Instagram (visualizações, novos seguidores, interações).
+   Números das campanhas = Meta Ads (campanhas da conta que não são de Nova Caucaia). */
+
+/* Meta de seguidores (opcional). Ex.: { target:3000, until:'2026-12-31' } — null esconde a barra. */
+const SP_GOAL = null;
+
+let SP, spPer='cur', spRange=null, spCmp=true, spSort='date', spMin=null;
+const spNum = v => v==null ? null : v;
+function spDayVals(d){ return (SP.daily||{})[d] || null; }   /* [views, reach, newFollowers, interactions, engaged, viewsNonFollowers] */
+function spRangeOf(per, rng){
+  if (per==='cur') return { a:L7[0], b:L7[1], pa:P7[0], pb:P7[1] };
+  if (per==='month') return { a:MON[0], b:MON[1], pa:MONP[0], pb:MONP[1] };
+  if (per==='d30') return { a:add(T,-30), b:Y, pa:add(T,-60), pb:add(T,-31) };
+  const [a,b]=rng, len=diff(a,b)+1, pa=add(a,-len);
+  return { a, b, pa: pa>=spMin?pa:null, pb: pa>=spMin?add(a,-1):null, len };
+}
+/* soma do Instagram no período; "nf" (novos seguidores) fica null se nenhum dia do período tem o dado */
+function spIg(a,b){ const r={ views:0, reach:0, nf:null, inter:0, nonf:0, days:0 };
+  for (const d of daysIn(a,b)){ const v=spDayVals(d); if (!v) continue; r.days++;
+    r.views+=v[0]||0; r.inter+=v[3]||0; r.nonf+=v[5]||0; if (v[2]!=null) r.nf=(r.nf||0)+v[2]; }
+  return r; }
+/* soma das campanhas de perfil no Meta: [spend, impr, visitas, thruplays, engajamento, plays 3s] */
+function spAds(a,b,camps){ const r={ spend:0, impr:0, visits:0, thru:0, eng:0, plays:0 };
+  for (const c of (camps||Object.keys(SP.ads||{}))){ const dd=(SP.ads||{})[c]; if (!dd) continue;
+    for (const d in dd){ if (d>=a && d<=b){ const v=dd[d]; r.spend+=v[0]; r.impr+=v[1]; r.visits+=v[2]; r.thru+=v[3]; r.eng+=v[4]; r.plays+=v[5]; } } }
+  return r; }
+const spK = v => v>=1e6 ? (v/1e6).toLocaleString('pt-BR',{maximumFractionDigits:1})+' mi' : v>=1e4 ? (v/1e3).toLocaleString('pt-BR',{maximumFractionDigits:1})+' mil' : int(v);
+const spDelta = (cur, prev, goodUp, fmt) => (prev==null||!prev||cur==null) ? '' : chg(cur/prev-1, goodUp)+`<span class="prev">${fmt(prev)} antes</span>`;
+
+/* barras (valor do dia) + linha tracejada (soma acumulada) com eixo da linha à direita */
+function spBarChart(svg, days, vals, opts={}){
+  const W=900, H=230, P={l:34,r:opts.cum?40:14,t:16,b:30}, n=days.length, step=Math.max(1,Math.ceil(n/9));
+  const v0=vals.map(v=>v||0), mx=Math.max(1,...v0)*1.15, cw=(W-P.l-P.r)/n;
+  const x=i=>P.l+cw*i+cw/2, y=v=>P.t+(1-v/mx)*(H-P.t-P.b);
+  const sel=opts.sel, bw=Math.max(2,Math.min(26,cw*0.62));
+  let cum=0; const cs=v0.map((v,i)=>(!sel||i>=sel[0])?(cum+=v):null), cmx=Math.max(1,cum)*1.1, yc=v=>P.t+(1-v/cmx)*(H-P.t-P.b);
+  const grid=[0,.5,1].map(f=>{ const v=Math.round(mx/1.15*f); return `<line class="grid" x1="${P.l}" x2="${W-P.r}" y1="${y(v)}" y2="${y(v)}"/><text class="ax" x="${P.l-8}" y="${y(v)+4}" text-anchor="end">${opts.fmtAx?opts.fmtAx(v):v}</text>`
+    +(opts.cum?`<text class="ax r" x="${W-P.r+6}" y="${yc(Math.round(cmx/1.1*f))+4}">${Math.round(cmx/1.1*f)}</text>`:''); }).join('');
+  const bars=v0.map((v,i)=>{ const h=Math.max(vals[i]==null?0:1.5,(H-P.b)-y(v)); return `<rect class="sp-bar ${sel&&(i<sel[0]||i>sel[1])?'off':''}" x="${x(i)-bw/2}" y="${(H-P.b)-h}" width="${bw}" height="${h}" rx="2"/>`; }).join('');
+  const pts=cs.map((v,i)=>v==null?null:[x(i),yc(v)]).filter(Boolean);
+  const line=opts.cum&&pts.length>1?`<path class="sp-cum" d="${pts.map((p,i)=>(i?'L':'M')+p[0].toFixed(1)+','+p[1].toFixed(1)).join(' ')}"/>`:'';
+  const labels=days.map((d,i)=>(i%step===0&&(n-1-i>=step/2||i===n-1))||i===n-1?`<text class="ax" x="${x(i)}" y="${H-8}" text-anchor="middle">${dayLbl(d)}</text>`:'').join('');
+  const hits=days.map((d,i)=>`<rect class="hit" data-i="${i}" x="${x(i)-cw/2}" y="0" width="${cw}" height="${H}"/>`).join('');
+  svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+  svg.innerHTML=`${grid}${bars}${line}<line class="cross" x1="0" x2="0" y1="${P.t}" y2="${H-P.b}" style="opacity:0"/>${hits}`;
+  const tip=$('#tip'), cross=svg.querySelector('.cross');
+  svg.querySelectorAll('.hit').forEach(h=>{ const i=+h.dataset.i;
+    const show=e=>{ cross.setAttribute('x1',x(i)); cross.setAttribute('x2',x(i)); cross.style.opacity=1;
+      tip.innerHTML=`<b>${longDay(days[i],{weekday:'short',day:'numeric',month:'short'})}</b><br>`+opts.tip(i, cs[i]); tip.classList.add('show');
+      if (e){ tip.style.left=e.clientX+'px'; tip.style.top=(e.clientY-14)+'px'; } };
+    h.addEventListener('pointerenter',show); h.addEventListener('pointermove',show);
+    h.addEventListener('pointerleave',()=>{ tip.classList.remove('show'); cross.style.opacity=0; }); });
+}
+function spLineChart(svg, days, vals, opts={}){
+  const W=900, H=230, P={l:46,r:14,t:16,b:30}, n=days.length, step=Math.max(1,Math.ceil(n/9));
+  const mx=Math.max(1,...vals.map(v=>v||0))*1.15, x=i=>n>1?P.l+i*(W-P.l-P.r)/(n-1):(P.l+W-P.r)/2, y=v=>P.t+(1-v/mx)*(H-P.t-P.b), cw=n>1?(W-P.l-P.r)/(n-1):W;
+  const sel=opts.sel, pts=vals.map((v,i)=>[x(i),y(v||0)]);
+  const path=pts.map((p,i)=>(i?'L':'M')+p[0].toFixed(1)+','+p[1].toFixed(1)).join(' ');
+  const area=n>1?path+` L${x(n-1)},${H-P.b} L${x(0)},${H-P.b} Z`:'';
+  const grid=[0,.5,1].map(f=>{ const v=Math.round(mx/1.15*f); return `<line class="grid" x1="${P.l}" x2="${W-P.r}" y1="${y(v)}" y2="${y(v)}"/><text class="ax" x="${P.l-8}" y="${y(v)+4}" text-anchor="end">${spK(v)}</text>`; }).join('');
+  const band=sel?`<rect class="band" x="${x(sel[0])-14}" y="${P.t-6}" width="${x(sel[1])-x(sel[0])+28}" height="${H-P.t-P.b+6}" rx="10"/>`:'';
+  const labels=days.map((d,i)=>(i%step===0&&(n-1-i>=step/2||i===n-1))||i===n-1?`<text class="ax" x="${x(i)}" y="${H-8}" text-anchor="middle">${dayLbl(d)}</text>`:'').join('');
+  const r=n>40?1.8:n>16?2.6:3.5, dots=pts.map((p,i)=>`<circle class="dot ${!sel||(i>=sel[0]&&i<=sel[1])?'on':''}" cx="${p[0]}" cy="${p[1]}" r="${r}"/>`).join('');
+  const hits=pts.map((p,i)=>`<rect class="hit" data-i="${i}" x="${p[0]-cw/2}" y="0" width="${cw}" height="${H}"/>`).join('');
+  svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+  svg.innerHTML=`<defs><linearGradient id="${svg.id}-g" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#FB2576" stop-opacity=".12"/><stop offset="1" stop-color="#FB2576" stop-opacity="0"/></linearGradient></defs>
+    ${band}${grid}<path d="${area}" fill="url(#${svg.id}-g)"/><path class="line" d="${path}"/>${dots}${labels}<line class="cross" x1="0" x2="0" y1="${P.t}" y2="${H-P.b}" style="opacity:0"/>${hits}`;
+  const tip=$('#tip'), cross=svg.querySelector('.cross');
+  svg.querySelectorAll('.hit').forEach(h=>{ const i=+h.dataset.i;
+    const show=e=>{ cross.setAttribute('x1',x(i)); cross.setAttribute('x2',x(i)); cross.style.opacity=1;
+      tip.innerHTML=`<b>${longDay(days[i],{weekday:'short',day:'numeric',month:'short'})}</b><br>`+opts.tip(i); tip.classList.add('show');
+      if (e){ tip.style.left=e.clientX+'px'; tip.style.top=(e.clientY-14)+'px'; } };
+    h.addEventListener('pointerenter',show); h.addEventListener('pointermove',show);
+    h.addEventListener('pointerleave',()=>{ tip.classList.remove('show'); cross.style.opacity=0; }); });
+}
+
+function spRender(){
+  const R=spRangeOf(spPer,spRange), m=spIg(R.a,R.b), o=spCmp&&R.pa?spIg(R.pa,R.pb):null;
+  const ad=spAds(R.a,R.b), oad=spCmp&&R.pa?spAds(R.pa,R.pb):null;
+  const when = spPer==='cur'?'nos últimos 7 dias':spPer==='month'?`em ${monthName(MON[0])}`:spPer==='d30'?'nos últimos 30 dias':(R.a===R.b?`em ${fD(R.a)}`:`de ${fRange(R.a,R.b)}`);
+  $('#sp-title').textContent = m.nf!=null ? `+${int(m.nf)} novos ${when}` : `novos seguidores ${when}: sem dado do Instagram`;
+  $('#sp-period').textContent = fRange(R.a,R.b)+(spPer==='custom'?'':', sem contar hoje')+(o&&R.pa?' · vs. '+fRange(R.pa,R.pb):'');
+  $('#sp-new-d').innerHTML = o&&o.nf!=null ? `<span class="prev">${int(o.nf)} novos no período anterior</span>`+(o.nf?chg(m.nf/o.nf-1,true):'') : '';
+  $('#sp-views').textContent=spK(m.views); $('#sp-views-d').innerHTML=o?spDelta(m.views,o.views,true,spK):'';
+  $('#sp-visits').textContent=int(ad.visits); $('#sp-visits-d').innerHTML=oad?spDelta(ad.visits,oad.visits,true,int):'';
+  $('#sp-inter').textContent=int(m.inter); $('#sp-inter-d').innerHTML=o?spDelta(m.inter,o.inter,true,int):'';
+  const cpf=m.nf?ad.spend/m.nf:null, ocpf=o&&o.nf&&oad?oad.spend/o.nf:null;
+  $('#sp-cpf').textContent=cpf!=null?brl(cpf,2):'—';
+  $('#sp-cpf-d').innerHTML=cpf!=null&&ocpf?chg(cpf/ocpf-1,false)+`<span class="prev">${brl(ocpf,2)} antes</span>`:(ad.spend?`<span class="prev">${brl(ad.spend)} investidos</span>`:'');
+
+  /* frase-resumo: só fatos do período */
+  const days=daysIn(R.a,R.b), nfs=days.map(d=>{ const v=spDayVals(d); return v?v[2]:null; });
+  let best=-1; nfs.forEach((v,i)=>{ if (v!=null && (best<0 || v>nfs[best])) best=i; });
+  const nonPct=m.views?Math.round(m.nonf/m.views*100):null;
+  const lead=spPer==='cur'?'Semana':spPer==='month'?`${cap1(monthName(MON[0]))}, até ontem,`:spPer==='d30'?'Últimos 30 dias':'Período';
+  let txt=`${lead} com ${m.nf!=null?'+'+int(m.nf)+' novos seguidores e ':''}${spK(m.views)} visualizações no perfil`;
+  txt+= nonPct!=null&&nonPct>=50 ? `, ${nonPct}% delas de quem ainda não segue a Sancan.` : '.';
+  if (best>=0 && nfs[best]>0 && days.length>1) txt+=` Melhor dia: ${longDay(days[best],{day:'numeric',month:'short'})}, com ${int(nfs[best])} novos seguidores.`;
+  if (o&&o.nf&&m.nf>o.nf) txt+=` São ${pct(m.nf/o.nf-1).replace('+','')} mais seguidores novos que no período anterior.`;
+  $('#sp-summary').textContent=txt;
+
+  /* gráficos: em 7 dias mostra também a semana anterior (cinza); nos outros, só o período */
+  let cd=days, sel=null;
+  if (spPer==='cur'){ cd=daysIn(P7[0],L7[1]); sel=[7,13]; }
+  const nf=cd.map(d=>{ const v=spDayVals(d); return v?v[2]:null; });
+  spBarChart($('#sp-fchart'), cd, nf, { sel, cum:true,
+    tip:(i,c)=>(nf[i]==null?'sem dado':`${int(nf[i])} novo${nf[i]===1?'':'s'} seguidor${nf[i]===1?'':'es'}`)+(c!=null?`<br>${int(c)} no período até aqui`:'') });
+  $('#sp-fchart-sub').textContent=fRange(cd[0],cd[cd.length-1])+(sel?' · barras cinza = 7 dias anteriores':'')+' · dado do Instagram (últimos 30 dias guardados a cada hora)';
+  const vv=cd.map(d=>{ const v=spDayVals(d); return v?v[0]:0; });
+  spLineChart($('#sp-vchart'), cd, vv, { sel, tip:i=>{ const v=spDayVals(cd[i])||[]; return `${int(v[0])} visualizações<br>${int(v[1])} contas alcançadas`+(v[2]!=null?`<br>${int(v[2])} novos seguidores`:''); } });
+  $('#sp-vchart-sub').textContent=fRange(cd[0],cd[cd.length-1])+(sel?' · faixa destacada = período escolhido':'')+' · alcance do dia no tooltip';
+  donut('spwho', m.views ? { 'Não seguidores':m.nonf, 'Seguidores':Math.max(0,m.views-m.nonf) } : {});
+  $$('#l-spwho .item').forEach(x=>x.title='Visualizações no período');
+
+  spRenderCamps(R); spRenderAds(); spRenderPosts();
+}
+const OBJ={ OUTCOME_ENGAGEMENT:'Engajamento', OUTCOME_AWARENESS:'Reconhecimento', OUTCOME_TRAFFIC:'Tráfego', OUTCOME_LEADS:'Leads' };
+const spCampName = c => String(c).replace(/^\[luziac\]\s*/i,'').replace(/\s*-\s*campanha de branding$/i,'').trim();
+function spRenderCamps(R){
+  const C=SP.campaigns||{}, names=Object.keys(SP.ads||{});
+  const rows=names.map(c=>({ c, m:spAds(R.a,R.b,[c]), info:C[c]||{} })).filter(r=>r.m.spend>0||r.info.status==='ACTIVE')
+    .sort((a,b)=>(b.info.status==='ACTIVE')-(a.info.status==='ACTIVE')||b.m.spend-a.m.spend);
+  $('#sp-camp-sub').textContent=perText(spPer==='d30'?'custom':spPer, R).replace(/^./,c=>c.toUpperCase())+' · Meta Ads · visitas ao perfil e ThruPlays são do Meta';
+  $('#sp-camp-list').innerHTML = rows.length ? rows.map(({c,m,info})=>{ const on=info.status==='ACTIVE';
+    return `<div class="sp-camp"><div><h3>${esc(spCampName(c))}</h3><div class="sub">${on?'<span class="on"></span>ativa':'<span class="r-tag" style="margin:0">encerrada</span>'}${info.objective?' · '+esc(OBJ[info.objective]||info.objective):''}${on&&info.budget?' · '+brl(info.budget)+'/dia':''}</div></div>
+      <div class="sp-stats">
+        <div><b>${brl(m.spend)}</b><span>investido</span></div>
+        <div><b>${spK(m.impr)}</b><span>impressões</span></div>
+        <div><b>${int(m.visits)}</b><span>visitas ao perfil</span></div>
+        <div><b>${m.visits?brl(m.spend/m.visits,2):'—'}</b><span>por visita</span></div>
+        <div><b>${int(m.thru)}</b><span>ThruPlays${m.thru?' · '+brl(m.spend/m.thru,2):''}</span></div>
+      </div></div>`; }).join('') : '<p class="empty">Nenhuma campanha de perfil com gasto no período.</p>';
+}
+function spCard(a,i,nums,typeVid,title,sub){
+  const icon=`<svg viewBox="0 0 24 24" aria-hidden="true">${typeVid?'<path d="M8 5.5v13l10.5-6.5z"/>':'<rect x="3.5" y="5" width="17" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M20.5 16l-5-5-8 8"/>'}</svg>`;
+  const img=a.thumb?`<img src="${esc(a.thumb)}" alt="" loading="lazy" onerror="this.remove();this.parentNode&&this.parentNode.classList.remove('has-img')">`:'';
+  return `<article class="ad"><div class="ad-thumb ${typeVid?'vid':'img'} ${a.thumb?'has-img':''}" ${vpAttrs(a)}>${icon}${img}<span class="ad-rank">${i+1}º</span><span class="ad-type">${typeVid?'Vídeo':'Imagem'}</span></div>
+    <div class="ad-body">${sub?`<span class="ad-prod">${esc(sub)}</span>`:''}${title}<div class="ad-nums wrap3">${nums}</div>
+    ${a.link&&!a.isPost?`<a class="ad-link" href="${esc(a.link)}" target="_blank" rel="noopener">Ver anúncio <span aria-hidden="true">↗</span></a>`:''}${a.isPost&&a.ig?`<a class="ad-link" href="${esc(a.ig)}" target="_blank" rel="noopener">Ver no Instagram <span aria-hidden="true">↗</span></a>`:''}</div></article>`; }
+function spRenderAds(){
+  const key=spPer==='month'?'month':'last7', list=((SP.topAds||{})[key]||[]).slice(0,6);
+  $('#sp-ads-sub').textContent=(key==='month'?`${cap1(monthName(MON[0]))}, até ontem`:'Últimos 7 dias'+(spPer!=='cur'?' (ranking fixo do Meta)':''))+' · campanhas de perfil, por visitas ao perfil';
+  $('#sp-ads').innerHTML = list.length ? list.map((a,i)=>spCard(a,i,
+      `<span><b>${int(a.visits)}</b> visitas ao perfil</span><span><b>${a.visits?brl(a.spend/a.visits,2):'—'}</b> por visita</span>${a.thruplays?`<span><b>${int(a.thruplays)}</b> ThruPlays</span>`:''}`,
+      a.thruplays>0, `<h3>${esc(a.name.replace(/^\d+\s*-\s*(VID|IMG)\s*-\s*/i,''))}</h3>`, spCampName(a.campaign))).join('')
+    : '<p class="empty ads-empty">Sem anúncios de perfil com gasto neste período.</p>';
+}
+const PTYPE={ REELS:'Reels', VIDEO:'Vídeo', IMAGE:'Foto', CAROUSEL_ALBUM:'Carrossel' };
+function spRenderPosts(){
+  const by={ date:(a,b)=>(b.date||'').localeCompare(a.date||''), views:(a,b)=>b.views-a.views, inter:(a,b)=>b.interactions-a.interactions };
+  const list=(SP.posts||[]).slice().sort(by[spSort]).slice(0,6);
+  $('#sp-posts').innerHTML = list.length ? list.map((p,i)=>{ const a={ ...p, ig:p.link, link:null, name:p.caption||'Post', isPost:true };
+      return spCard(a,i,`<span><b>${spK(p.views)}</b> visualizações</span><span><b>${int(p.reach)}</b> alcance</span><span><b>${int(p.interactions)}</b> interações</span>${p.saves?`<span><b>${int(p.saves)}</b> salvos</span>`:''}${p.shares?`<span><b>${int(p.shares)}</b> compart.</span>`:''}${p.follows?`<span><b>${int(p.follows)}</b> seguiram</span>`:''}`,
+        p.type==='REELS'||p.type==='VIDEO', `<p class="ad-cap">${esc(p.caption||'(sem legenda)')}</p>`, (PTYPE[p.type]||p.type)+' · '+(p.date?longDay(p.date,{day:'numeric',month:'short'}):'')); }).join('')
+    : '<p class="empty ads-empty">Sem posts recentes.</p>';
+  $('#sp-posts-sub').textContent='Publicados nos últimos 60 dias · números orgânicos do post, segundo o Instagram';
+}
+function spGoal(){
+  const box=$('#sp-goal'); if (!SP_GOAL||!SP.followers){ box.hidden=true; return; } box.hidden=false;
+  const p=Math.min(1,SP.followers/SP_GOAL.target);
+  $('#sp-goal-l').textContent=`Meta: ${int(SP_GOAL.target)} seguidores`+(SP_GOAL.until?' até '+longDay(SP_GOAL.until,{day:'numeric',month:'short',year:'numeric'}):'');
+  $('#sp-goal-r').textContent=Math.round(p*100)+'% · faltam '+int(Math.max(0,SP_GOAL.target-SP.followers));
+  $('#sp-goal-fill').style.width=(p*100)+'%';
+}
+function spInit(){
+  SP=M.profile; if (!SP){ $('#sp-title').textContent='dados do perfil indisponíveis'; return; }
+  spMin=Object.keys(SP.daily||{})[0]||add(T,-90);
+  $('#sp-followers').textContent=int(SP.followers); $('#sp-user').textContent='@'+SP.username;
+  $('#sp-updated').textContent=$('#ro-updated').textContent; $('#sp-media').textContent=SP.media?int(SP.media):'—';
+  const act=Object.entries(SP.campaigns||{}).filter(([,c])=>c.status==='ACTIVE');
+  $('#sp-camps').textContent=act.length+(act.length===1?' ativa':' ativas'); $('#sp-budget').textContent=brl(act.reduce((s,[,c])=>s+(c.budget||0),0));
+  spGoal();
+  spRange=[add(Y,-13),Y];
+  $$('#sp-periods .seg-btn').forEach(b=>b.addEventListener('click',()=>{ spPer=b.dataset.p; $$('#sp-periods .seg-btn').forEach(x=>x.classList.toggle('active',x===b)); $('#sp-custom').hidden=spPer!=='custom'; spRender(); }));
+  const f=$('#sp-from'), t=$('#sp-to'); [f,t].forEach(i=>{ i.min=spMin; i.max=Y; }); f.value=spRange[0]; t.value=spRange[1];
+  const rd=()=>{ let a=f.value, b=t.value; if (!a||!b) return; a=a<spMin?spMin:a>Y?Y:a; b=b<spMin?spMin:b>Y?Y:b; if (a>b) [a,b]=[b,a]; f.value=a; t.value=b; spRange=[a,b]; spRender(); };
+  f.addEventListener('change',rd); t.addEventListener('change',rd);
+  $('#sp-cmp').addEventListener('change',e=>{ spCmp=e.target.checked; spRender(); });
+  $$('#sp-sort .seg-btn').forEach(b=>b.addEventListener('click',()=>{ spSort=b.dataset.s; $$('#sp-sort .seg-btn').forEach(x=>x.classList.toggle('active',x===b)); spRenderPosts(); }));
+  spRender();
+}
 </script>
 
 <!-- ===== Player de vídeo dos anúncios (padrão LUZIAC) =====

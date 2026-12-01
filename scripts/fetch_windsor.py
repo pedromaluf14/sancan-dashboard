@@ -215,9 +215,13 @@ def main() -> int:
                    "month": windsor(api_key, ad_fields, month[0], month[1])}
 
         # ---- Instagram ----
-        ig_daily = windsor(api_key, ["date", "views", "reach", "follower_count", "total_interactions",
+        ig_daily = windsor(api_key, ["date", "views", "reach", "total_interactions",
                                      "accounts_engaged", "views_non_followers"],
                            ig_from, yesterday.isoformat(), "instagram", IG_ACCOUNT)
+        # "Novos seguidores" só existe para os últimos 30 dias: consulta separada
+        ig_follow = windsor(api_key, ["date", "follower_count"],
+                            (today - timedelta(days=30)).isoformat(), yesterday.isoformat(),
+                            "instagram", IG_ACCOUNT)
         ig_info = windsor(api_key, ["username", "followers_count", "media_count"],
                           recent_from, today_s, "instagram", IG_ACCOUNT)
         ig_media = windsor(api_key, ["date", "media_id", "media_type", "media_caption", "media_permalink",
@@ -363,7 +367,9 @@ def main() -> int:
     # ---- Instagram ----
     old_p = prev_out.get("profile") or {}
     ig_days = dict(old_p.get("daily") or {})   # guarda o histórico além da janela da API
+    nf_by_day = {r.get("date"): r.get("follower_count") for r in ig_follow if r.get("date")}
     for r in ig_daily:
+        r = dict(r, follower_count=nf_by_day.get(r.get("date")))
         d = r.get("date")
         if not d:
             continue
