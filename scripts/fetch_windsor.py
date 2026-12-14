@@ -37,6 +37,7 @@ import hashlib
 import json
 import os
 import sys
+import time
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -60,6 +61,38 @@ OUT = os.path.join(ROOT, "metrics.json")
 ADS_DIR = os.path.join(ROOT, "assets", "ads")
 
 
+# --- Retentativa automática: o Windsor.ai às vezes fica lento ou fora do ar por alguns minutos.
+# Em vez de falhar na primeira, tenta de novo (até 4 vezes, esperando 30s, 60s e 120s).
+# Erros de configuração (chave inválida, campo errado = HTTP 4xx) falham na hora, sem insistir.
+_WINDSOR_TENTATIVAS = 4
+_WINDSOR_TIMEOUT = 180            # segundos por tentativa
+_WINDSOR_ESPERAS = [30, 60, 120]  # pausa entre as tentativas
+_WINDSOR_ORCAMENTO = 20 * 60      # no máximo 20 min de retentativas por execução
+_windsor_inicio = time.monotonic()
+
+
+def _windsor_get_json(url):
+    for tentativa in range(1, _WINDSOR_TENTATIVAS + 1):
+        try:
+            with urllib.request.urlopen(url, timeout=_WINDSOR_TIMEOUT) as resp:
+                return json.load(resp)
+        except urllib.error.HTTPError as e:
+            temporario = e.code == 429 or e.code >= 500
+            if not temporario or tentativa == _WINDSOR_TENTATIVAS:
+                raise
+            motivo = f"HTTP {e.code}"
+        except (urllib.error.URLError, TimeoutError, ConnectionError, OSError) as e:
+            if tentativa == _WINDSOR_TENTATIVAS:
+                raise
+            motivo = type(e).__name__
+        espera = _WINDSOR_ESPERAS[min(tentativa - 1, len(_WINDSOR_ESPERAS) - 1)]
+        if time.monotonic() - _windsor_inicio + espera > _WINDSOR_ORCAMENTO:
+            raise TimeoutError(f"Windsor sem resposta; tempo de retentativa esgotado ({motivo})")
+        print(f"::warning::Windsor {motivo} (tentativa {tentativa}/{_WINDSOR_TENTATIVAS}); "
+              f"tentando de novo em {espera}s", flush=True)
+        time.sleep(espera)
+
+
 class WindsorError(Exception):
     pass
 
@@ -74,8 +107,7 @@ def windsor(api_key, fields, date_from, date_to, connector="facebook", account=A
     })
     url = f"https://connectors.windsor.ai/{connector}?{params}"
     try:
-        with urllib.request.urlopen(url, timeout=300) as resp:
-            payload = json.load(resp)
+        payload = _windsor_get_json(url)
     except urllib.error.HTTPError as e:
         body = e.read().decode("utf-8", "replace")[:800]
         raise WindsorError(f"{connector} HTTP {e.code}: {body}")
